@@ -1,0 +1,637 @@
+@charset "UTF-8";
+body {
+  font-family: "frutiger", "Lato", sans-serif;
+}
+.rgtmnsc {
+  margin-right: 20px;
+  margin-left: 0;
+}
+.vsnlgos {
+  margin-right: 30px;
+  margin-left: -30px;
+}
+.navbar .navbar-other .navbar-nav > .nav-item + .nav-item {
+  margin-left: 0;
+  margin-right: 0.3rem;
+}
+h6.tplns {
+  padding-right: 0;
+  padding-left: 25px;
+}
+h6.tplns::before {
+  right: auto;
+  left: 0;
+}
+.cntrmsx h3 {
+  padding-bottom: 15px;
+}
+h1.mnttls {
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+h2.sbttl,
+.h2.sbttl {
+  font-size: 2.4rem;
+  line-height: normal;
+}
+a.dwnldsc img {
+  margin-right: 0;
+  margin-left: 7px;
+}
+.nav-tabs.nav-tabs-basic .nav-link {
+  margin-right: 0;
+  margin-left: 1rem;
+}
+.tbtpsx ul {
+  padding-right: 0;
+  padding-left: 2rem;
+}
+.icnmxs i {
+  margin-right: 0;
+  margin-left: 10px;
+}
+ul.navbar-nav {
+  padding-right: 0;
+}
+nav.mnvnsc ul.dropdown-menu > li > a {
+  text-align: right;
+}
+.mnbnrcrsl hr {
+  background: #fff;
+  background: -moz-linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background: -webkit-linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#ffffff",endColorstr="#ffffff",GradientType=1);
+}
+hr.grdntlns {
+  background: #000;
+  background: -moz-linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  background: -webkit-linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000",endColorstr="#000000",GradientType=1);
+}
+nav.mnvnsc ul.dropdown-menu > li > a > img {
+  margin-right: 0;
+  margin-left: 5px;
+}
+.slide-history {
+  right: auto;
+  left: 0;
+}
+.slide-history .ar {
+  right: 34%;
+  left: auto;
+}
+/* ─── Fix: Project detail page RTL ─── */
+.pr-dtl-wrpr .wrapper-slider {
+  right: auto;
+  left: 0;
+  border-radius: 0 3rem 3rem 0;
+}
+.pr-dtl-wrpr .pdtl-Swiper,
+.pr-dtl-wrpr .pdtl-Swiper .swiper-wrapper,
+.pr-dtl-wrpr .pdtl-Swiper .swiper-slide,
+.pr-dtl-wrpr .pdtl-Swiper .swiper-slide img {
+  border-radius: 0 3rem 3rem 0;
+}
+.pr-dtl-wrpr .ar {
+  right: auto;
+  left: 5rem;
+}
+.pr-dtl-wrpr .ar .swiper-button-next.pro-next {
+  border-radius: 50px 0 0 50px;
+}
+.pr-dtl-wrpr .ar .swiper-button-prev.pro-prev {
+  border-radius: 0 50px 50px 0;
+}
+.pr-dtl-wrpr .pdtl-pagination {
+  left: auto !important;
+  right: 3rem !important;
+}
+
+/* ─── Fix: Legacy/History timeline RTL ─── */
+/* .rnd/.gallery-thumbs are absolutely positioned via a negative `right`
+   offset loaded through an async preload stylesheet; Chrome sometimes
+   fails to rasterize that layer on first paint (content is correctly
+   positioned in the DOM/CSSOM, just not painted until a repaint is
+   forced). Promoting both to their own GPU compositing layer avoids
+   relying on a later repaint to reveal them. */
+.rnd,
+.gallery-thumbs {
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.rnd {
+  left: auto;
+  right: -11%;
+}
+.rnd::before {
+  right: auto;
+  left: -20px;
+}
+.fltbx h1 {
+  left: auto;
+  right: -5rem;
+}
+.fltbx h2 {
+  left: auto;
+  right: -5rem;
+}
+.gallery-thumbs {
+  left: auto;
+  right: -100px;
+}
+@media screen and (min-width: 1600px) and (max-width: 1919px) {
+  .rnd { left: auto; right: -14.5%; }
+}
+@media screen and (min-width: 1400px) and (max-width: 1599px) {
+  .rnd { left: auto; right: -17%; }
+  .fltbx h1 { left: auto; right: -1rem; }
+  .fltbx h2 { left: auto; right: -1rem; }
+  .gallery-thumbs { left: auto; right: -52px; }
+}
+@media screen and (min-width: 1200px) and (max-width: 1399px) {
+  .rnd { left: auto; right: -14%; }
+  .fltbx h1 { left: auto; right: -1rem; }
+  .fltbx h2 { left: auto; right: -1rem; }
+  .gallery-thumbs { left: auto; right: -52px; }
+}
+.rnd { left: auto !important; right: -6% !important; }
+.fltbx h1 { left: auto !important; right: -16rem !important; }
+.fltbx h2 { left: auto !important; right: -16rem !important; }
+.gallery-thumbs { left: auto !important; right: -11rem !important; }
+@media (max-width: 2272px) {
+  .gallery-thumbs { left: auto !important; right: -9rem !important; }
+  .fltbx h1 { left: auto !important; right: -12rem !important; }
+  .fltbx h2 { left: auto !important; right: -12rem !important; }
+}
+@media (max-width: 2190px) {
+  .rnd { left: auto !important; right: -9% !important; }
+}
+@media (max-width: 1999px) {
+  .rnd { left: auto !important; right: -14% !important; }
+  .fltbx h1 { left: auto !important; right: -9rem !important; }
+  .fltbx h2 { left: auto !important; right: -9rem !important; }
+}
+@media (max-width: 1919px) {
+  .gallery-thumbs { left: auto !important; right: -11rem !important; }
+  .fltbx h1 { left: auto !important; right: -11rem !important; }
+  .fltbx h2 { left: auto !important; right: -11rem !important; }
+}
+@media (max-width: 1849px) {
+  .rnd { left: auto !important; right: -16% !important; }
+}
+@media (max-width: 1780px) {
+  .gallery-thumbs { left: auto !important; right: -8rem !important; }
+  .fltbx h1 { left: auto !important; right: -6rem !important; }
+  .fltbx h2 { left: auto !important; right: -6rem !important; }
+}
+@media (max-width: 1711px) {
+  .gallery-thumbs { left: auto !important; right: -6rem !important; }
+}
+@media (max-width: 1639px) {
+  .gallery-thumbs { left: auto !important; right: -4rem !important; }
+  .rnd { left: auto !important; right: -17% !important; }
+}
+@media (max-width: 1546px) {
+  .fltbx h1 { left: auto !important; right: -3rem !important; }
+  .fltbx h2 { left: auto !important; right: -3rem !important; }
+  .rnd { left: auto !important; right: -13% !important; }
+}
+@media (max-width: 1440px) {
+  .gallery-thumbs { left: auto !important; right: -1rem !important; }
+  .rnd { left: auto !important; right: -15% !important; }
+  .fltbx h1 { left: auto !important; right: -1rem !important; }
+  .fltbx h2 { left: auto !important; right: -1rem !important; }
+}
+@media (max-width: 1366px) {
+  .fltbx h1 { left: auto !important; right: -5rem !important; }
+  .fltbx h2 { left: auto !important; right: -5rem !important; }
+  .rnd { left: auto !important; right: -17% !important; }
+  .gallery-thumbs { left: auto !important; right: -5rem !important; }
+}
+@media (max-width: 1310px) {
+  .fltbx h1 { left: auto !important; right: -3rem !important; }
+  .fltbx h2 { left: auto !important; right: -3rem !important; }
+  .gallery-thumbs { left: auto !important; right: -4rem !important; }
+}
+@media (max-width: 1272px) {
+  .gallery-thumbs { left: auto !important; right: -2rem !important; }
+  .fltbx h1 { left: auto !important; right: 0rem !important; }
+  .fltbx h2 { left: auto !important; right: 0rem !important; }
+}
+@media (max-width: 1197px) {
+  .gallery-thumbs { left: auto !important; right: -5rem !important; }
+  .fltbx h1 { left: auto !important; right: -3rem !important; }
+  .fltbx h2 { left: auto !important; right: -3rem !important; }
+  .rnd { left: auto !important; right: -24% !important; }
+}
+@media (max-width: 1024px) {
+  .rnd { left: auto !important; right: -35% !important; }
+  .gallery-thumbs { left: auto !important; right: -1rem !important; }
+  .fltbx h1 { left: auto !important; right: 0rem !important; }
+  .fltbx h2 { left: auto !important; right: 0rem !important; }
+}
+.gallery-thumbs .swiper-slide {
+  text-align: right;
+}
+.gallery-thumbs .secPrev .cse-itm {
+  padding-left: 0;
+  padding-right: 2.5rem;
+}
+.gallery-thumbs .swiper-slide-prev .cse-itm {
+  padding-left: 0;
+  padding-right: 4rem;
+}
+.gallery-thumbs .swiper-slide-active .cse-itm {
+  padding-left: 0;
+  padding-right: 5.5rem;
+}
+.gallery-thumbs .swiper-slide-next .cse-itm {
+  padding-left: 0;
+  padding-right: 4rem;
+}
+.gallery-thumbs .secNext .cse-itm {
+  padding-left: 0;
+  padding-right: 2.5rem;
+}
+.hstr {
+  padding-left: 0 !important;
+  padding-right: 19px;
+}
+.rgtmnsc {
+  border-right: 1px solid #fff;
+  border-left: 0;
+}
+ul.ps-5 {
+  padding-right: 0;
+  padding-left: initial;
+}
+.gen-list li:before,
+ul.ps-5 li:before {
+  left: auto;
+  right: 0;
+  transform: rotate(180deg);
+}
+div#intvts .accordion-item button.accordion-button[aria-expanded="true"] img {
+  margin-right: 0 !important;
+  margin-left: 18px !important;
+}
+div#intvts .accordion-item .card-body {
+  padding-right: 0 !important;
+}
+#intvts .accordion-item button.accordion-button i {
+  position: absolute;
+  left: 0 !important;
+  right: auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 100px;
+  text-align: center;
+  line-height: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 19px;
+}
+ul.color-list {
+  padding-right: 0;
+}
+.gen-list li,
+ul.ps-5 li {
+  padding-left: 0;
+  padding-right: 25px;
+}
+.gen-list ul {
+  padding-right: 0;
+}
+.o-divisions {
+  left: auto;
+  right: 30px;
+}
+.round-ar {
+  left: 30px;
+}
+.accordion-wrapper .card-header button {
+  padding: 0 0 0 60px;
+}
+section.banner-sc h1.mnttls {
+  line-height: 1.5;
+}
+.sect-4 .last-square {
+  margin-top: -96px;
+  margin-left: -229px;
+}
+@media (max-width: 1198px) {
+  .sect-4 .last-square {
+    margin-top: 0;
+    margin-left: 0;
+  }
+}
+.last-square .shape:nth-child(4) {
+  left: 22.8rem !important;
+  top: 11.3rem;
+}
+.in-body.no-slide .rgtmnsc {
+  border-right: 1px solid #8a9194;
+  border-left: 0;
+}
+section.banner-sc p {
+  line-height: 1.5rem;
+}
+.drkfrm .custom-select {
+  text-align: right;
+}
+.drkfrm .select-selected:after {
+  right: auto;
+  left: 0;
+}
+.pro-status {
+  padding-right: 30px;
+  padding-left: 0;
+}
+.select-selected:after {
+  right: auto;
+  left: 0;
+}
+.mnbnrcrsl h1.mnttls {
+  line-height: 3.5rem;
+}
+.ftawsrls a.btnanm {
+  right: auto;
+  left: 5%;
+}
+a.dwnldsc img {
+  margin-left: 13px !important;
+  margin-right: 0 !important;
+}
+ul.dtl-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.wrappers-slider {
+  position: absolute;
+  left: 0;
+  right: auto;
+  top: 0;
+  height: 100%;
+  width: 60%;
+  border-radius: 0 3rem 3rem 0;
+}
+.pdtl-Swiper,
+.pdtl-Swiper .swiper-wrapper,
+.pdtl-Swiper .swiper-slide,
+.pdtl-Swiper .swiper-slide img {
+  border-radius: 0 3rem 3rem 0;
+}
+.was-validated .form-control:invalid,
+.form-control.is-invalid,
+.was-validated textarea.form-control:invalid,
+textarea.form-control.is-invalid,
+.was-validated .form-control:valid,
+.form-control.is-valid {
+  background-position: left !important;
+}
+.mnflsxs .swiper-pagination {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+@media (max-width: 991.98px) {
+  .navbar-expand-lg .navbar-collapse .dropdown-toggle:after {
+    right: auto;
+    left: -0.25rem;
+  }
+}
+@media (min-width: 1200px) {
+  .navbar-stick .rgtmnsc {
+    border-right: 1px solid #ddd;
+    border-left: 0 solid #ddd;
+  }
+}
+@media (max-width: 991px) {
+  .round-ar {
+    left: 0 !important;
+    top: 3% !important;
+  }
+  a.dwnldsc img {
+    margin-right: 0 !important;
+    margin-left: 10px;
+  }
+}
+@media (max-width: 767.98px) {
+  .wrappers-slider {
+    position: relative;
+    width: 100%;
+    border-radius: 0;
+  }
+  .wrappers-slider .swiper-slide img{
+    border-radius: 0;
+  }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1400px) {
+  .pro-sl-search-col .rounded-pill{
+      padding: 8px 20px 8px 20px !important;
+   }
+
+}
+
+.file-upload-wrapper:before {
+  /* right: 0 !important;
+  left: auto !important; */
+}
+
+/* ─── RTL fixes for About Us page: Hexagon positioning ─── */
+.hex3,
+.hex4,
+.hex5,
+.hex6,
+.hex7 {
+  left: auto !important;
+}
+.hex3 {
+  right: 200px;
+}
+.hex4 {
+  right: 200px;
+}
+.hex5 {
+  right: 400px;
+}
+.hex6 {
+  right: 400px;
+}
+.hex7 {
+  right: 600px;
+}
+
+/* ─── RTL fixes for About Us: Stats/Expertise list alignment ─── */
+.ic-list.first {
+  justify-content: flex-start !important;
+}
+.ic-list.last {
+  justify-content: flex-start !important;
+}
+.ic-list .ic-div {
+  text-align: right;
+}
+.d-flex.justify-content-sm-end {
+  justify-content: flex-start !important;
+}
+
+/* ─── RTL fixes for Projects page: Search button spacing ─── */
+.pro-sl-search .btn .icnms {
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+/* ─── RTL fixes for Service page: Navigation arrows ─── */
+.ctrlbt .vall-mn {
+  margin-right: 0;
+  margin-left: auto;
+}
+.ctrlbt .d-flex {
+  flex-direction: row;
+}
+
+/* ─── RTL fixes for About Us: Video section ─── */
+.ftrvd video {
+  object-fit: cover;
+}
+
+@media (max-width: 991px) {
+  .hex3,
+  .hex4,
+  .hex5,
+  .hex6,
+  .hex7 {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+  }
+  .hex-cont {
+    min-height: auto !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+}
+
+/* ─── Fix: Projects page search bar spacing (RTL) ─── */
+.pro-sl-search .select-selected {
+  padding: 12px 0;
+  font-size: 16px;
+}
+.pro-sl-search .btn.rounded-pill {
+  padding: 10px 30px;
+  font-size: 15px;
+}
+
+/* ─── Fix: Service page "Other Services" slider arrows (RTL) ─── */
+.service-slider .service-slider__div {
+  position: relative;
+  padding: 0 50px;
+}
+.service-slider .swiper-button-next.sernav-nxt {
+  right: auto;
+  left: 0;
+}
+.service-slider .swiper-button-prev.sernav-prv {
+  left: auto;
+  right: 0;
+}
+.service-slider .swiper-button-next::after,
+.service-slider .swiper-button-prev::after {
+  display: none;
+}
+
+/* ─── Fix: About-Us hexagons spacing & overflow ─── */
+.hex3 {
+  right: 200px;
+}
+.hex4 {
+  right: 200px;
+}
+.hex5 {
+  right: 400px;
+}
+.hex6 {
+  right: 400px;
+}
+.hex7 {
+  right: 600px;
+}
+.hex-cont {
+  min-height: 750px;
+  margin-bottom: 3rem;
+}
+.hex .ic-para {
+  font-size: 11px;
+  line-height: 15px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.hex .lf-tlb {
+  font-size: 1.3rem;
+  margin-bottom: 0;
+}
+
+/* ─── Fix: About-Us expertise stats spacing ─── */
+.ic-list li {
+  margin-left: 1.5rem;
+  margin-right: 0;
+}
+.ic-list .ic-div {
+  min-width: 200px;
+}
+.ic-list.first {
+  margin-bottom: 1rem;
+}
+.ic-list.last {
+  margin-top: 1rem;
+}
+
+/* ─── Fix: About-Us "Our Values" accordion RTL ─── */
+.o-values .accordion-wrapper .card-header button {
+  padding: 0 0 0 65px;
+}
+.o-values .accordion-wrapper .card-header button.collapsed:before,
+.o-values .accordion-wrapper .card-header button:before {
+  right: auto;
+  left: 0;
+}
+.o-values .p-div .valuesttl {
+  padding-left: 0 !important;
+  padding-right: 1.5rem;
+}

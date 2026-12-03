@@ -1,0 +1,14 @@
+<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_0_442" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="25">
+<path d="M24 0.724121H0V24.4362H24V0.724121Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_442)">
+<path d="M22.1 23.9421L12.6 21.1757C12.3 21.1757 12 21.1757 11.7 21.1757L2 24.0409C1.3 24.2385 0.5 23.7445 0.5 22.9541V5.66403C0.5 4.97243 1 4.28082 1.7 4.08322L11.6 1.21802C11.9 1.21802 12.2 1.21802 12.5 1.21802L22.4 4.08322C23.1 4.28082 23.6 4.97243 23.6 5.66403V22.8553C23.6 23.6457 22.8 24.1397 22.1 23.9421Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 1.21802V20.9781" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.09998 8.13404L9.49998 6.25684" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.09998 12.9753L9.49998 11.0981" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6 16.3345L21 18.2117" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.09998 18.2117L9.49998 16.3345" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.6 11.2956L21.1 13.074V8.03524L14.6 6.25684V11.2956Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
