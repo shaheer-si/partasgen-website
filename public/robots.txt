@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /favicon.ico
+Allow: /assets/images/favicons/
+Allow: /assets/images/
+
+Sitemap: /sitemap.xml
