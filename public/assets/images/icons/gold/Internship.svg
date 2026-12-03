@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #9a7b32;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 5px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1" focusable="false">
+    <g>
+      <circle class="cls-1" cx="22.4" cy="33.1" r="9.7"/>
+      <polyline class="cls-1" points="11.7 63.8 11.7 86.5 34.2 86.5 34.2 65.2"/>
+      <path class="cls-1" d="M11.7,74.7v2.6c0,2.2-1.8,4-4,4h0c-2.2,0-4-1.8-4-4v-16.5c0-6.4,5.2-11.6,11.6-11.6h14.4c2.3,0,4.4,1.2,5.7,3.1l5.3,8.1c.4.6.9,1.1,1.5,1.4l8.5,5.2c2.4,1.4,3.1,4.6,1.5,6.9h0c-1.4,2.1-4.2,2.8-6.4,1.6l-11.6-6.4"/>
+      <path class="cls-1" d="M40.7,60.3V17.6c0-2.3,1.9-4.1,4.1-4.1h47.3c2.3,0,4.1,1.9,4.1,4.1v50.2c0,2.3-1.9,4.1-4.1,4.1h-39.1"/>
+      <line class="cls-1" x1="50.7" y1="66.9" x2="62" y2="49.9"/>
+      <line class="cls-1" x1="75.5" y1="45.5" x2="75.5" y2="63.8"/>
+      <line class="cls-1" x1="84.2" y1="45.5" x2="84.2" y2="63.8"/>
+    </g>
+  </g>
+</svg>
