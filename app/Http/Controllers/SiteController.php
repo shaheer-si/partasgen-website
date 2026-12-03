@@ -64,7 +64,24 @@ class SiteController extends Controller
 
     public function news()
     {
-        return view('pages.news');
+        return view('pages.news', ['isAr' => false]);
+    }
+
+    public function newsShow($slug)
+    {
+        $article = \App\Support\EditorialContent::findArticle('news', $slug, false);
+        return view('pages.article-detail', ['article' => $article, 'type' => 'news', 'isAr' => false]);
+    }
+
+    public function blogs()
+    {
+        return view('pages.blogs', ['isAr' => false]);
+    }
+
+    public function blogShow($slug)
+    {
+        $article = \App\Support\EditorialContent::findArticle('blog', $slug, false);
+        return view('pages.article-detail', ['article' => $article, 'type' => 'blog', 'isAr' => false]);
     }
 
     public function careers()
@@ -111,6 +128,15 @@ class SiteController extends Controller
     public function arSubpage(Request $request, $any)
     {
         $sub = ltrim($any, '/');
+        if ($sub === 'about' || $sub === 'about-us') {
+            return view('pages.about', ['isAr' => true]);
+        }
+        if ($sub === 'our-leadership' || $sub === 'legacy-and-history') {
+            return view('pages.our-leadership', ['isAr' => true]);
+        }
+        if ($sub === 'how-we-work') {
+            return view('pages.how-we-work', ['isAr' => true]);
+        }
         if ($sub === 'divisions') {
             return view('pages.divisions', ['isAr' => true]);
         }
@@ -134,6 +160,22 @@ class SiteController extends Controller
         }
         if ($sub === 'company-profile') {
             return view('pages.company-profile');
+        }
+        if ($sub === 'news' || $sub === 'awards') {
+            return view('pages.news', ['isAr' => true]);
+        }
+        if (str_starts_with($sub, 'news/') || str_starts_with($sub, 'award/')) {
+            $slug = preg_replace('#^(news|award)/#', '', $sub);
+            $article = \App\Support\EditorialContent::findArticle('news', $slug, true);
+            return view('pages.article-detail', ['article' => $article, 'type' => 'news', 'isAr' => true]);
+        }
+        if ($sub === 'blogs') {
+            return view('pages.blogs', ['isAr' => true]);
+        }
+        if (str_starts_with($sub, 'blog/')) {
+            $slug = preg_replace('#^blog/#', '', $sub);
+            $article = \App\Support\EditorialContent::findArticle('blog', $slug, true);
+            return view('pages.article-detail', ['article' => $article, 'type' => 'blog', 'isAr' => true]);
         }
         // Map English-style aliases to BEC's Arabic URLs cleanly
         $aliasMap = [

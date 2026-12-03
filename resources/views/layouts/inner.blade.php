@@ -116,7 +116,38 @@
         }
         .mnvnsc .navbar-brand,
         .mnvnsc .navbar-other { flex-shrink: 0; }
+        .mnvnsc .navbar-other.mavmargin {
+            margin: 0 !important;
+            margin-inline-start: auto !important;
+        }
         .mnvnsc .navbar-collapse { justify-content: center; min-width: 0; }
+        @@media (max-width: 991.98px) {
+            header .mnvnsc > .container {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+                gap: 8px !important;
+            }
+            header .mnvnsc .navbar-other.mavmargin {
+                margin: 0 !important;
+                margin-inline-start: auto !important;
+            }
+            header .mnvnsc .navbar-other > .navbar-nav {
+                margin: 0 !important;
+                gap: 6px !important;
+            }
+            header .mnvnsc li.vsnlgos {
+                display: none !important;
+            }
+            .navbar-brand img { height: 42px !important; }
+            .pg-brand-lockup { gap: 8px !important; }
+            .pg-brand-main { font-size: 13px !important; letter-spacing: 0.6px !important; }
+            .pg-brand-sub { font-size: 7.5px !important; letter-spacing: 0.3px !important; }
+        }
         .mnvnsc .offcanvas-body > .navbar-nav { gap: 2px; flex-wrap: nowrap; }
         .mnvnsc .offcanvas-body > .navbar-nav > .nav-item > .nav-link { white-space: nowrap; }
         .mnvnsc .navbar-other > .navbar-nav {

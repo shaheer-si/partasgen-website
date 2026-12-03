@@ -21,9 +21,11 @@ Route::get('/projects/{slug?}', [SiteController::class, 'projectsSubpage'])->nam
 Route::get('/project/{slug}', [SiteController::class, 'subpage'])->name('project.show');
 Route::get('/sector/{slug}', [SiteController::class, 'subpage'])->name('sector.show');
 Route::get('/clients/{any?}', [SiteController::class, 'subpage'])->where('any', '.*')->name('clients.sub');
-Route::get('/award/{slug}', [SiteController::class, 'subpage'])->name('award.show');
+Route::get('/award/{slug}', [SiteController::class, 'newsShow'])->name('award.show');
+Route::get('/news/{slug}', [SiteController::class, 'newsShow'])->name('news.show');
 Route::get('/awards', [SiteController::class, 'news'])->name('awards');
-Route::get('/blogs', [SiteController::class, 'subpage'])->name('blogs');
+Route::get('/blogs', [SiteController::class, 'blogs'])->name('blogs');
+Route::get('/blog/{slug}', [SiteController::class, 'blogShow'])->name('blog.show');
 Route::get('/application/{slug}', [SiteController::class, 'subpage'])->name('application.show');
 Route::get('/refer-now/{slug}', [SiteController::class, 'subpage'])->name('refer.show');
 Route::get('/how-we-work', [SiteController::class, 'howWeWork'])->name('how-we-work');

@@ -1,6 +1,10 @@
+@php
+    $isAr = $isAr ?? (request()->is('ar') || request()->is('ar/*'));
+    $prefix = $isAr ? '/ar' : '';
+@endphp
 @extends('layouts.inner')
 
-@section('title', 'About Us | PARTASGEN Contracting Saudi Arabia')
+@section('title', $isAr ? 'من نحن | شركة بارتاسجن للمقاولات العامة' : 'About Us | PARTASGEN Contracting Saudi Arabia')
 @section('body_class', 'in-body')
 
 @section('styles')
@@ -75,6 +79,10 @@ h2.dshelm::before {
     background: #9a7b32 !important;
     top: 0 !important;
     left: 0 !important;
+}
+[dir="rtl"] h2.dshelm::before {
+    left: auto !important;
+    right: 0 !important;
 }
 
 .hex .lf-tlb {
@@ -354,25 +362,23 @@ h2.dshelm::before {
 @section('content')
 <section class="wrapper banner-sc">
     <figure class="imgLiquid">
-        <img src="{{ asset('assets/images/about-hero.jpg') }}" alt="About Partasgen Contracting" width="1920" height="720" fetchpriority="high">
+        <img src="{{ asset('assets/images/about-hero.jpg') }}" alt="{{ $isAr ? 'من نحن - بارتاسجن للمقاولات' : 'About Partasgen Contracting' }}" width="1920" height="720" fetchpriority="high">
     </figure>
     <div class="container pt-md-21 pb-md-14 pt-16 pb-10">
         <div class="row align-items-center">
             <div class="col-md-12 ">
                 <h1 class="mnttls text-white d-flex flex-wrap">
                     <div class="ovrhdn">
-                        <div data-cue="slideInDown" data-group="bnr">About Us
-                        </div>
+                        <div data-cue="slideInDown" data-group="bnr">{{ $isAr ? 'من نحن' : 'About Us' }}</div>
                     </div>
                 </h1>
                 <div class="ovrhdn">
                     <p class="mb-3 mb-md-0" data-cue="slideInDown" data-group="bnr">
-                        Building a sustainable legacy for future generations</p>
+                        {{ $isAr ? 'نبني إرثاً مستداماً للأجيال القادمة' : 'Building a sustainable legacy for future generations' }}
+                    </p>
                 </div>
             </div>
-            <!--/.row -->
         </div>
-        <!--/.container -->
     </div>
 </section>
 <section class="wrapper " id="overview">
@@ -380,21 +386,25 @@ h2.dshelm::before {
         <div class="row d-flex align-items-stretch gx-lg-12 gy-lg-12 gy-8">
             <!--col-->
             <div class="col-md-6 order-md-2" data-cues="slideInLeft" data-interval="-200">
-                <h2 class="sbttl dshelm mb-5">Overview</h2>
+                <h2 class="sbttl dshelm mb-5">{{ $isAr ? 'نبذة عن الشركة' : 'Overview' }}</h2>
                 <div class="rounded-4 overflow-hidden d-block d-md-none mb-3">
-                    <img src="{{ asset('assets/images/about-overview.jpg') }}" class="img-fluid w-100" alt="Partasgen Contracting Operations in Riyadh" style="object-fit: cover; max-height: 360px;">
+                    <img src="{{ asset('assets/images/about-overview.jpg') }}" class="img-fluid w-100" alt="{{ $isAr ? 'عمليات بارتاسجن للمقاولات في الرياض' : 'Partasgen Contracting Operations in Riyadh' }}" style="object-fit: cover; max-height: 360px;">
                 </div>
                 <div data-snippet="true">
-                <p>Based in Riyadh, Saudi Arabia, Partasgen General Contracting Co. is a construction, skilled manpower, and transport company executing civil works, <a href="{{ url('/service/mep-services') }}" style="color:#9a7b32; font-weight: 600;">electromechanical installations</a>, <a href="{{ url('/service/infrastructure') }}" style="color:#9a7b32; font-weight: 600;">infrastructure</a>, <a href="{{ url('/service/landscaping-and-lantation') }}" style="color:#9a7b32; font-weight: 600;">landscaping</a>, and integrated <a href="{{ url('/divisions') }}" style="color:#9a7b32; font-weight: 600;">contracting &amp; transport solutions</a> across the Kingdom.</p>
+                @if($isAr)
+                    <p>تتخذ شركة بارتاسجن للمقاولات العامة من مدينة الرياض في المملكة العربية السعودية مقراً رئيسياً لها، وتعمل كشريك موثوق في مجال الإنشاءات وتوفير القوى العاملة وخدمات النقل، حيث تنفذ <a href="{{ url('/ar/service/mep-services') }}" style="color:#9a7b32; font-weight: 600;">الأعمال الكهروميكانيكية</a> و<a href="{{ url('/ar/service/infrastructure') }}" style="color:#9a7b32; font-weight: 600;">مشاريع البنية التحتية</a> و<a href="{{ url('/ar/service/landscaping-and-lantation') }}" style="color:#9a7b32; font-weight: 600;">تنسيق المواقع والتشجير</a> و<a href="{{ url('/ar/divisions') }}" style="color:#9a7b32; font-weight: 600;">حلول المقاولات والنقل المتكاملة</a> في جميع أنحاء المملكة.</p>
+                    <p>وإلى جانب <a href="{{ url('/ar/division/contracting-solutions') }}" style="color:#9a7b32; font-weight: 600;">المقاولات العامة</a>، ندعم عملاءنا في كافة مراحل المشروع بدءاً من تجهيز المواقع و<a href="{{ url('/ar/service/manpower-solutions') }}" style="color:#9a7b32; font-weight: 600;">تعبئة الكوادر الفنية المؤهلة</a> و<a href="{{ url('/ar/division/transportation-solutions') }}" style="color:#9a7b32; font-weight: 600;">خدمات النقل الثقيل والتنفيذي</a> وصولاً إلى التشغيل والتسليم النهائي مع الالتزام الصارم بالجودة والسلامة والمواعيد.</p>
+                @else
+                    <p>Based in Riyadh, Saudi Arabia, Partasgen General Contracting Co. is a construction, skilled manpower, and transport company executing civil works, <a href="{{ url('/service/mep-services') }}" style="color:#9a7b32; font-weight: 600;">electromechanical installations</a>, <a href="{{ url('/service/infrastructure') }}" style="color:#9a7b32; font-weight: 600;">infrastructure</a>, <a href="{{ url('/service/landscaping-and-lantation') }}" style="color:#9a7b32; font-weight: 600;">landscaping</a>, and integrated <a href="{{ url('/divisions') }}" style="color:#9a7b32; font-weight: 600;">contracting &amp; transport solutions</a> across the Kingdom.</p>
 
-<p>Beyond <a href="{{ url('/division/contracting-solutions') }}" style="color:#9a7b32; font-weight: 600;">general contracting</a>, we support clients through every stage of a project. From early site mobilization, certified <a href="{{ url('/service/manpower-solutions') }}" style="color:#9a7b32; font-weight: 600;">manpower deployment</a>, and <a href="{{ url('/division/transportation-solutions') }}" style="color:#9a7b32; font-weight: 600;">heavy and executive transport</a> to commissioning and final handover, our teams maintain clear safety standards and reliable schedules on every site.</p>
-                
+                    <p>Beyond <a href="{{ url('/division/contracting-solutions') }}" style="color:#9a7b32; font-weight: 600;">general contracting</a>, we support clients through every stage of a project. From early site mobilization, certified <a href="{{ url('/service/manpower-solutions') }}" style="color:#9a7b32; font-weight: 600;">manpower deployment</a>, and <a href="{{ url('/division/transportation-solutions') }}" style="color:#9a7b32; font-weight: 600;">heavy and executive transport</a> to commissioning and final handover, our teams maintain clear safety standards and reliable schedules on every site.</p>
+                @endif
                 </div>
             </div>
             <!--col-->
             <div class="col-md-6 order-md-1 d-none d-md-block" data-cues="slideInLeft" data-duration="2000">
                 <div class="ovrhdn rounded-4 ftrvd h-100">
-                    <img src="{{ asset('assets/images/about-overview.jpg') }}" class="img-fluid w-100 h-100" alt="Partasgen Contracting Operations in Riyadh" style="object-fit: cover; min-height: 380px;">
+                    <img src="{{ asset('assets/images/about-overview.jpg') }}" class="img-fluid w-100 h-100" alt="{{ $isAr ? 'عمليات بارتاسجن للمقاولات في الرياض' : 'Partasgen Contracting Operations in Riyadh' }}" style="object-fit: cover; min-height: 380px;">
                 </div>
             </div>
         </div>
@@ -405,7 +415,7 @@ h2.dshelm::before {
         <hr class="black op-35 mt-0 mb-0">
     </div>
     <div class="container py-lg-14 py-10">
-        <h2 class="sbttl dshelm mb-5 text-uppercase">OUR EXPERIENCE <br>AND EXPERTISE</h2>
+        <h2 class="sbttl dshelm mb-5 text-uppercase">{!! $isAr ? 'خبرتنا <br>وكفاءتنا' : 'OUR EXPERIENCE <br>AND EXPERTISE' !!}</h2>
         <div class="row gx-lg-12 gy-lg-12">
             <!--col (Honeycomb 7 Hexagons)-->
             <div class="col-lg-4" data-cues="slideInLeft" data-interval="-200">
@@ -512,25 +522,29 @@ h2.dshelm::before {
         <div class="row d-flex gx-lg-12 mis-row">
             <div class="col-md-6">
                 <div class="d-flex align-items-center justify-content-between mb-5">
-                    <h2 class="sbttl mb-0 text-white text-uppercase">OUR <br>MISSION</h2>
+                    <h2 class="sbttl mb-0 text-white text-uppercase">{!! $isAr ? 'رسالتنا' : 'OUR <br>MISSION' !!}</h2>
                     <div class="b-icon">
-                        <img alt="OUR MISSION" loading="lazy" src="/assets/images/icons/gold/mission.svg">
+                        <img alt="{{ $isAr ? 'رسالتنا' : 'OUR MISSION' }}" loading="lazy" src="/assets/images/icons/gold/mission.svg">
                     </div>
                 </div>
-                <p class="text-white" style="opacity: 0.92; line-height: 1.8;">To plan and build durable, high quality spaces across Saudi Arabia using practical engineering, skilled teams, trusted partners, and dependable site execution.</p>
+                <p class="text-white" style="opacity: 0.92; line-height: 1.8;">
+                    {{ $isAr ? 'تخطيط وبناء مساحات متينة وعالية الجودة في المملكة العربية السعودية بالاعتماد على الهندسة العملية والفرق المؤهلة والشراكات الموثوقة والتنفيذ الميداني المتقن.' : 'To plan and build durable, high quality spaces across Saudi Arabia using practical engineering, skilled teams, trusted partners, and dependable site execution.' }}
+                </p>
             </div>
             <div class="col-md-6 mt-5 mt-md-0">
                 <div class="d-flex align-items-center justify-content-between mb-5">
-                    <h2 class="sbttl mb-0 text-white text-uppercase">OUR <br>VISION</h2>
+                    <h2 class="sbttl mb-0 text-white text-uppercase">{!! $isAr ? 'رؤيتنا' : 'OUR <br>VISION' !!}</h2>
                     <div class="b-icon">
-                        <img alt="OUR VISION" loading="lazy" src="/assets/images/icons/gold/vision.svg">
+                        <img alt="{{ $isAr ? 'رؤيتنا' : 'OUR VISION' }}" loading="lazy" src="/assets/images/icons/gold/vision.svg">
                     </div>
                 </div>
-                <p class="text-white" style="opacity: 0.92; line-height: 1.8;">Contributing to modern infrastructure across the Kingdom with consistent quality, workplace safety, and responsible building practices.</p>
+                <p class="text-white" style="opacity: 0.92; line-height: 1.8;">
+                    {{ $isAr ? 'المساهمة في تطوير البنية التحتية الحديثة في المملكة بأعلى معايير الجودة والسلامة المهنية وممارسات البناء المسؤولة.' : 'Contributing to modern infrastructure across the Kingdom with consistent quality, workplace safety, and responsible building practices.' }}
+                </p>
             </div>
         </div>
 
-        <h2 class="sbttl mb-5 mt-md-10 mt-10 text-white text-uppercase">OUR VALUES</h2>
+        <h2 class="sbttl mb-5 mt-md-10 mt-10 text-white text-uppercase">{{ $isAr ? 'قيمنا' : 'OUR VALUES' }}</h2>
 
         <div class="accordion accordion-wrapper" id="accordionExample">
             <div class="row gx-lg-8">
@@ -544,14 +558,14 @@ h2.dshelm::before {
                                     <div class="p-icon">
                                         <img alt="Integrity" loading="lazy" src="/assets/images/icons/gold/v1.svg">
                                     </div>
-                                    <h3 class="valuesttl">INTEGRITY</h3>
+                                    <h3 class="valuesttl">{{ $isAr ? 'النزاهة' : 'INTEGRITY' }}</h3>
                                 </div>
                                 <span class="acc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </button>
                         </div>
                         <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
                             data-bs-parent="#accordionExample">
-                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">We deal honestly and clearly with our clients, partners, and site teams in every project.</p></div>
+                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">{{ $isAr ? 'نتعامل بصدق وشفافية مع عملائنا وشركائنا وفرق العمل في كل مشروع.' : 'We deal honestly and clearly with our clients, partners, and site teams in every project.' }}</p></div>
                         </div>
                     </div>
                     <hr class="hr-white op-50 mt-3 mb-3">
@@ -567,14 +581,14 @@ h2.dshelm::before {
                                     <div class="p-icon">
                                         <img alt="Accountability" loading="lazy" src="/assets/images/icons/gold/v2.svg">
                                     </div>
-                                    <h3 class="valuesttl">ACCOUNTABILITY</h3>
+                                    <h3 class="valuesttl">{{ $isAr ? 'المسؤولية' : 'ACCOUNTABILITY' }}</h3>
                                 </div>
                                 <span class="acc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </button>
                         </div>
                         <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2"
                             data-bs-parent="#accordionExample">
-                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">We take full ownership of our schedules, budgets, and site quality from start to finish.</p></div>
+                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">{{ $isAr ? 'نتحمل المسؤولية الكاملة عن التزامنا بالجداول الزمنية والميزانيات وجودة التنفيذ.' : 'We take full ownership of our schedules, budgets, and site quality from start to finish.' }}</p></div>
                         </div>
                     </div>
                     <hr class="hr-white op-50 mt-3 mb-3">
@@ -590,14 +604,14 @@ h2.dshelm::before {
                                     <div class="p-icon">
                                         <img alt="Continuous Learning" loading="lazy" src="/assets/images/icons/gold/v3.svg">
                                     </div>
-                                    <h3 class="valuesttl">CONTINUOUS LEARNING</h3>
+                                    <h3 class="valuesttl">{{ $isAr ? 'التعلم المستمر' : 'CONTINUOUS LEARNING' }}</h3>
                                 </div>
                                 <span class="acc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </button>
                         </div>
                         <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3"
                             data-bs-parent="#accordionExample">
-                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">We invest in ongoing technical training and safety education so our teams keep improving.</p></div>
+                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">{{ $isAr ? 'نستثمر في التدريب الهندسي المستمر وبرامج السلامة لتطوير كفاءات فرقنا.' : 'We invest in ongoing technical training and safety education so our teams keep improving.' }}</p></div>
                         </div>
                     </div>
                     <hr class="hr-white op-50 mt-3 mb-3 d-lg-none">
@@ -613,14 +627,14 @@ h2.dshelm::before {
                                     <div class="p-icon">
                                         <img alt="Innovation" loading="lazy" src="/assets/images/icons/gold/v4.svg">
                                     </div>
-                                    <h3 class="valuesttl">INNOVATION</h3>
+                                    <h3 class="valuesttl">{{ $isAr ? 'الابتكار' : 'INNOVATION' }}</h3>
                                 </div>
                                 <span class="acc-arrow"><i class="fa-solid fa-chevron-down"></i></span>
                             </button>
                         </div>
                         <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4"
                             data-bs-parent="#accordionExample">
-                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">We adopt practical engineering methods and modern equipment to build faster, safer, and cleaner.</p></div>
+                            <div class="card-body text-white pt-2 pb-3 ps-5"><p class="mb-0 text-white" style="opacity: 0.9;">{{ $isAr ? 'نعتمد أساليب هندسية عملية ومعدات حديثة لبناء أسرع وأكثر أماناً.' : 'We adopt practical engineering methods and modern equipment to build faster, safer, and cleaner.' }}</p></div>
                         </div>
                     </div>
                 </div>
