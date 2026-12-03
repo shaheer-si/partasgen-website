@@ -16,7 +16,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', $isAr ? 'بارتاسجن | البناء والمقاولات العامة في المملكة العربية السعودية' : 'PARTASGEN | Construction and General Contracting in Saudi Arabia')</title>
-    <link rel="preconnect" href="https://www.becarabia.com" crossorigin>
 
     @include('partials.seo-head')
 
@@ -88,7 +87,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                 </a>
                 <a class="pg-vision" href="{{ url($prefix . '/sustainability') }}" aria-label="Saudi Vision 2030" title="Saudi Vision 2030">
-                    <img src="https://www.becarabia.com/assets/img/Saudi_Vision_2030_logo.webp" alt="Saudi Vision 2030">
+                    <img src="{{ asset('assets/images/Saudi_Vision_2030_logo.webp') }}" alt="Saudi Vision 2030">
                 </a>
                 <button class="pg-menu-toggle" id="menuToggle" aria-label="Toggle navigation">
                     <svg id="menuIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -198,24 +197,24 @@
 
                 <nav aria-label="Footer links">
                     @if($isAr)
-                        <a href="{{ url('/ar/projects-main') }}">المشاريع</a>
                         <a href="{{ url('/ar/how-we-work') }}">نظام إدارة متكامل</a>
                         <a href="{{ url('/ar/divisions') }}">الأقسام</a>
-                        <a href="{{ url('/ar/awards') }}">الجوائز</a>
+                        <a href="{{ url('/ar/news') }}">الأخبار</a>
                         <a href="{{ url('/ar/about-us') }}">نبذة عن الشركة</a>
-                        <a href="{{ url('/ar/clients') }}">العملاء</a>
+                        <a href="{{ url('/ar/blogs') }}">المدونة</a>
                         <a href="{{ url('/ar/sustainability') }}">الاستدامة</a>
-                        <a href="{{ url('/ar/careers') }}">الوظائف</a>
+                        <a href="{{ url('/ar/licenses') }}">التراخيص</a>
+                        <a href="{{ url('/ar/company-profile') }}">الملف التعريفي</a>
                         <a href="{{ url('/ar/contact') }}">التواصل</a>
                     @else
-                        <a href="{{ route('projects') }}">Projects</a>
                         <a href="{{ url('/how-we-work') }}">How We Work</a>
                         <a href="{{ route('divisions') }}">Divisions</a>
-                        <a href="{{ route('news') }}">Awards</a>
+                        <a href="{{ route('news') }}">News</a>
                         <a href="{{ route('about') }}">Company Overview</a>
-                        <a href="{{ url('/clients') }}">Clients</a>
+                        <a href="{{ route('blogs') }}">Blog</a>
                         <a href="{{ route('sustainability') }}">Sustainability</a>
-                        <a href="{{ route('careers') }}">Careers</a>
+                        <a href="{{ route('licenses') }}">Licenses</a>
+                        <a href="{{ route('company-profile') }}">Company Profile</a>
                         <a href="{{ route('contact') }}">Contact</a>
                     @endif
                 </nav>

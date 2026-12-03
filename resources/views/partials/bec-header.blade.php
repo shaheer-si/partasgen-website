@@ -72,8 +72,8 @@
                         <br>
                         <span dir="ltr">+966 53 910 8642</span> <br>
                         <nav class="nav social social-white mt-4">
-                            <a href="https://www.linkedin.com/company/bec-arabia/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-linkedin"></i></a>
-                            <a href="https://x.com/BEC_Arabia" target="_blank" rel="noopener" aria-label="Twitter"><i class="ti ti-twitter-alt"></i></a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-linkedin"></i></a>
+                            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="ti ti-twitter-alt"></i></a>
                         </nav>
                     </div>
                 </div>

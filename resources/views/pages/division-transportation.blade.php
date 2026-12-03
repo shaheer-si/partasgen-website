@@ -115,7 +115,7 @@
                         <h3 class="text-uppercase fs-25 mb-5 text-primary">{{ $isAr ? 'تواصل معنا' : 'Connect With Us' }}</h3>
                         <nav class="nav social-nws sclftrs mb-0">
                             <a href="{{ url($prefix . '/contact') }}" aria-label="Contact Partasgen"><i class="ti ti-mail"></i></a>
-                            <a href="https://www.linkedin.com/company/bec-arabia/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-linkedin"></i></a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-linkedin"></i></a>
                         </nav>
                     </div>
                     <div class="col-lg-4 order-lg-1">

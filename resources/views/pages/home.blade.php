@@ -1109,73 +1109,44 @@ panels</p>
                 </div>
             </nav>
             <div class="tab-content" id="nav-tabContent">
-                
+                @php
+                    $homeNews = \App\Support\EditorialContent::newsItems(false);
+                    $homeBlogs = \App\Support\EditorialContent::blogItems(false);
+                @endphp
                 <div class="tab-pane fade show active" id="nav-news" role="tabpanel" aria-labelledby="nav-news-tab">
                     <div class="splide media-slider" id="main-slider">
                         <div class="splide__track">
                             <ul class="splide__list">
-                                                                <li class="splide__slide">
+                                @foreach($homeNews as $nItem)
+                                <li class="splide__slide">
                                     <div class="media-slider__bnr">
-                                        <img src="https://www.becarabia.com/source/uploads/1785419230_sindalah-golf-club-wins-luxury-property-of-the-year-at-the-2025-construction-week-awards.jfif" loading="lazy" width="300" height="154" alt="Sindalah Golf Club Wins Luxury Property of the Year at the 2025 Construction Week Awards">
+                                        <img src="{{ asset(ltrim($nItem['image'], '/')) }}" loading="lazy" width="300" height="154" alt="{{ $nItem['title'] }}">
                                         <div class="media-slider__content">
-                                            <h3>Sindalah Golf Club Wins Luxury Property of the Year at the 2025 Construction Week Awards</h3>
+                                            <h3>{{ $nItem['title'] }}</h3>
                                             <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/award/sindalah-golf-club-luxury-property-of-the-year-2025') }}">Read More
+                                                href="{{ url('/news/' . $nItem['slug']) }}">Read More
                                                 <div class="icnms"><i class="ti ti-arrow-right"></i></div>
                                             </a>
                                         </div>
                                     </div>
                                 </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-school.jpg') }}" loading="lazy" width="300" height="154" alt="Wave II Schools Project Wins Best Educational Project at the 2025 Saudi Building &amp; Infrastructure Awards">
-                                        <div class="media-slider__content">
-                                            <h3>Wave II Schools Project Wins Best Educational Project at the 2025 Saudi Building &amp; Infrastructure Awards</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/award/wave-ii-schools-best-educational-project-2025') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-hospital.jpg') }}" loading="lazy" width="300" height="154" alt="Tharba Medical Center Wins Best Hospital Project at the 2025 Saudi Building &amp; Infrastructure Awards">
-                                        <div class="media-slider__content">
-                                            <h3>Tharba Medical Center Wins Best Hospital Project at the 2025 Saudi Building &amp; Infrastructure Awards</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/award/tharba-medical-center-best-hospital-project-2025') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                            </ul>
+                                @endforeach
+                            </ul>
                         </div>
                     </div>
 
                     <div id="thumbnail-slider" class="splide media-thumb-slider">
                         <div class="splide__track">
                             <ul class="splide__list">
-                                                                <li class="splide__slide">
-                                    <img src="https://www.becarabia.com/source/uploads/1785419230_sindalah-golf-club-wins-luxury-property-of-the-year-at-the-2025-construction-week-awards.jfif" loading="lazy" alt="Sindalah Golf Club Wins Luxury Property of the Year at the 2025 Construction Week Awards">
+                                @foreach($homeNews as $nItem)
+                                <li class="splide__slide">
+                                    <img src="{{ asset(ltrim($nItem['image'], '/')) }}" loading="lazy" alt="{{ $nItem['title'] }}">
                                     <div class="thumb-title">
-                                        <h3>Sindalah Golf Club Wins Luxury Property of the Year at the 2025 Construction Week Awards</h3>
+                                        <h3>{{ $nItem['title'] }}</h3>
                                     </div>
                                 </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-school.jpg') }}" loading="lazy" alt="Wave II Schools Project Wins Best Educational Project at the 2025 Saudi Building &amp; Infrastructure Awards">
-                                    <div class="thumb-title">
-                                        <h3>Wave II Schools Project Wins Best Educational Project at the 2025 Saudi Building &amp; Infrastructure Awards</h3>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-hospital.jpg') }}" loading="lazy" alt="Tharba Medical Center Wins Best Hospital Project at the 2025 Saudi Building &amp; Infrastructure Awards">
-                                    <div class="thumb-title">
-                                        <h3>Tharba Medical Center Wins Best Hospital Project at the 2025 Saudi Building &amp; Infrastructure Awards</h3>
-                                    </div>
-                                </li>
-                                                            </ul>
+                                @endforeach
+                            </ul>
                         </div>
                         <div class="splide__arrows">
                             <button class="splide__arrow splide__arrow--prev">
@@ -1187,134 +1158,48 @@ panels</p>
                         </div>
                     </div>
                     <div class="tab-pane__footer mt-5">
-                        <a class="btn rounded-pill btnbec btnbrd-white bg-white" href="{{ url('/awards') }}">View All News
+                        <a class="btn rounded-pill btnbec btnbrd-white bg-white" href="{{ url('/news') }}">View All News
                             <div class="icnms"><i class="ti ti-arrow-right"></i></div>
                         </a>
                     </div>
                 </div>
 
-                
                 <div class="tab-pane fade" id="nav-blog" role="tabpanel" aria-labelledby="nav-blog-tab">
                     <div class="splide media-slider" id="main-slider2">
                         <div class="splide__track">
                             <ul class="splide__list">
-                                                                <li class="splide__slide">
+                                @foreach($homeBlogs as $bItem)
+                                <li class="splide__slide">
                                     <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-award.jpg') }}" loading="lazy" alt="Construction Quality: From Inspection to Performance">
+                                        <img src="{{ asset(ltrim($bItem['image'], '/')) }}" loading="lazy" alt="{{ $bItem['title'] }}">
                                         <div class="media-slider__content">
-                                            <h3>Construction Quality: From Inspection to Performance</h3>
+                                            <h3>{{ $bItem['title'] }}</h3>
                                             <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/construction-quality-inspection-to-performance') }}">Read More
+                                                href="{{ url('/blog/' . $bItem['slug']) }}">Read More
                                                 <div class="icnms"><i class="ti ti-arrow-right"></i></div>
                                             </a>
                                         </div>
                                     </div>
                                 </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-sustainability.jpg') }}" loading="lazy" alt="The Role of Sustainability in Modern Construction">
-                                        <div class="media-slider__content">
-                                            <h3>The Role of Sustainability in Modern Construction</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/sustainable-construction-saudi-arabia') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-hospital.jpg') }}" loading="lazy" alt="Partasgen Contracting Turns Breast Cancer Awareness into Action">
-                                        <div class="media-slider__content">
-                                            <h3>Partasgen Contracting Turns Breast Cancer Awareness into Action</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/bec-arabia-breast-cancer-screening-day') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-women-eng.jpg') }}" loading="lazy" alt="International Women in Engineering Day">
-                                        <div class="media-slider__content">
-                                            <h3>International Women in Engineering Day</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/international-women-in-engineering-day') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-safety.jpg') }}" loading="lazy" alt="Beyond Helmets &amp; Rules: The Real Discipline Behind Saving Lives on Construction Sites">
-                                        <div class="media-slider__content">
-                                            <h3>Beyond Helmets &amp; Rules: The Real Discipline Behind Saving Lives on Construction Sites</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/beyond-helmets-rules-the-real-discipline-behind-saving-lives-on-construction-sites') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <div class="media-slider__bnr">
-                                        <img src="{{ asset('assets/images/home/media-safety.jpg') }}" loading="lazy" alt="Partasgen Contracting Honors World Day for Safety and Health at Work 2025">
-                                        <div class="media-slider__content">
-                                            <h3>Partasgen Contracting Honors World Day for Safety and Health at Work 2025</h3>
-                                            <a class="btn rounded-pill btnbec btnbrd-white"
-                                                href="{{ url('/blog/bec-arabia-honors-world-health-and-safety-day-2025') }}">Read More
-                                                <div class="icnms"><i class="ti ti-arrow-right"></i></div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </li>
-                                                            </ul>
+                                @endforeach
+                            </ul>
                         </div>
                     </div>
 
                     <div id="thumbnail-slider2" class="splide media-thumb-slider">
                         <div class="splide__track">
                             <ul class="splide__list">
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-award.jpg') }}" loading="lazy" alt="Construction Quality: From Inspection to Performance">
+                                @foreach($homeBlogs as $bItem)
+                                <li class="splide__slide">
+                                    <img src="{{ asset(ltrim($bItem['image'], '/')) }}" loading="lazy" alt="{{ $bItem['title'] }}">
                                     <div class="thumb-title">
-                                        <h3>Construction Quality: From Inspection to Performance</h3>
+                                        <h3>{{ $bItem['title'] }}</h3>
                                     </div>
                                 </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-sustainability.jpg') }}" loading="lazy" alt="The Role of Sustainability in Modern Construction">
-                                    <div class="thumb-title">
-                                        <h3>The Role of Sustainability in Modern Construction</h3>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-hospital.jpg') }}" loading="lazy" alt="Partasgen Contracting Turns Breast Cancer Awareness into Action">
-                                    <div class="thumb-title">
-                                        <h3>Partasgen Contracting Turns Breast Cancer Awareness into Action</h3>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-women-eng.jpg') }}" loading="lazy" alt="International Women in Engineering Day">
-                                    <div class="thumb-title">
-                                        <h3>International Women in Engineering Day</h3>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-safety.jpg') }}" loading="lazy" alt="Beyond Helmets &amp; Rules: The Real Discipline Behind Saving Lives on Construction Sites">
-                                    <div class="thumb-title">
-                                        <h3>Beyond Helmets &amp; Rules: The Real Discipline Behind Saving Lives on Construction Sites</h3>
-                                    </div>
-                                </li>
-                                                                <li class="splide__slide">
-                                    <img src="{{ asset('assets/images/home/media-safety.jpg') }}" loading="lazy" alt="Partasgen Contracting Honors World Day for Safety and Health at Work 2025">
-                                    <div class="thumb-title">
-                                        <h3>Partasgen Contracting Honors World Day for Safety and Health at Work 2025</h3>
-                                    </div>
-                                </li>
-                                                            </ul>
+                                @endforeach
+                            </ul>
                         </div>
+                        
                     </div>
 
                     <div class="tab-pane__footer mt-5">

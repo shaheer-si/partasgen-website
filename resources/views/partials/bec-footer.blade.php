@@ -18,16 +18,15 @@
         <div class="row d-flex align-items-start">
             <div class="col-lg-4 order-lg-3 mb-md-0 mb-3">
                 <ul class="list-unstyled mb-0 row row-cols-2 row-cols-md-2 ftrlnks mb-0 mt-3 mt-md-0" data-cues="slideInLeft">
-                    <li class="col"><a href="{{ url($prefix . '/projects-main') }}">{{ $isAr ? 'المشاريع' : 'Projects' }}</a></li>
                     <li class="col"><a href="{{ url($prefix . '/how-we-work') }}">{{ $isAr ? 'نظام إدارة متكامل' : 'How We Work' }}</a></li>
                     <li class="col"><a href="{{ url($prefix . '/divisions') }}">{{ $isAr ? 'الأقسام' : 'Divisions' }}</a></li>
-                    <li class="col"><a href="{{ url($prefix . '/awards') }}">{{ $isAr ? 'الجوائز' : 'Awards' }}</a></li>
+                    <li class="col"><a href="{{ url($prefix . '/news') }}">{{ $isAr ? 'الأخبار' : 'News' }}</a></li>
                     <li class="col"><a href="{{ url($prefix . '/about-us') }}">{{ $isAr ? 'نبذة عن الشركة' : 'Company Overview' }}</a></li>
-                    <li class="col"><a href="{{ url($prefix . '/clients') }}">{{ $isAr ? 'العملاء' : 'Clients' }}</a></li>
+                    <li class="col"><a href="{{ url($prefix . '/blogs') }}">{{ $isAr ? 'المدونة' : 'Blog' }}</a></li>
                     <li class="col"><a href="{{ url($prefix . '/sustainability') }}">{{ $isAr ? 'الاستدامة' : 'Sustainability' }}</a></li>
-                    <li class="col"><a href="{{ url($prefix . '/careers') }}">{{ $isAr ? 'الوظائف' : 'Careers' }}</a></li>
-                    <li class="col"><a href="{{ url($prefix . '/faq') }}">{{ $isAr ? 'الأسئلة الشائعة' : 'FAQ' }}</a></li>
-                    <li class="col"><a href="{{ url($prefix . '/privacy-policy') }}">{{ $isAr ? 'سياسة الخصوصية' : 'Privacy Policy' }}</a></li>
+                    <li class="col"><a href="{{ url($prefix . '/licenses') }}">{{ $isAr ? 'التراخيص والشهادات' : 'Licenses' }}</a></li>
+                    <li class="col"><a href="{{ url($prefix . '/company-profile') }}">{{ $isAr ? 'الملف التعريفي للشركة' : 'Company Profile' }}</a></li>
+                    <li class="col"><a href="{{ url($prefix . '/contact') }}">{{ $isAr ? 'تواصل معنا' : 'Contact Us' }}</a></li>
                 </ul>
             </div>
             <div class="col-lg-8">
@@ -64,9 +63,9 @@
         </div>
         <div class="d-flex align-items-center justify-content-between mt-4 mt-lg-10 pt-md-5 pt-4 ftrbtms flex-wrap gap-2" data-cues="slideInLeft">
             <nav class="nav social sclftrs mb-0 text-md-end d-flex gap-2">
-                <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/bec-arabia/"><i class="ti ti-linkedin"></i></a>
-                <a target="_blank" rel="noopener" href="https://x.com/BEC_Arabia"><i class="fa-brands fa-x-twitter"></i></a>
-                <a target="_blank" href="https://youtube.com/@bec_arabia"><i class="uil uil-youtube text-white"></i></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ti ti-linkedin"></i></a>
+                <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="mailto:info@partasgen.com" aria-label="Email"><i class="uil uil-envelope text-white"></i></a>
             </nav>
             <p class="mb-0 text-md-start text-white">
                 {{ $isAr ? '© 2026 شركة بارتاسجن للمقاولات العامة. جميع الحقوق محفوظة.' : '©2026 Partasgen Contracting. All rights reserved.' }}

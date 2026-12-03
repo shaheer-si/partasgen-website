@@ -11,7 +11,6 @@
 
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://www.becarabia.com" crossorigin>
 
     @include('partials.seo-head')
     <link rel="stylesheet" href="{{ asset('assets/bec/css/fonts/lato.css') }}">
